@@ -13,13 +13,13 @@ CHAT_ID="your_chat_id_here"
 
 for PORT in "${PORTS[@]}"; do
     if nc -z -w1 "$HOST" "$PORT" >/dev/null 2>&1; then
-        echo "$(date '+%Y-%m-%d %H:%M:%S') Port $PORT: OPEN" >> "$LOGFILE"
+        echo "$(date '+%Y-%m-%d %H:%M:%S') Port $PORT: OPEN" | tee -a "$LOGFILE"
     else
-        echo "$(date '+%Y-%m-%d %H:%M:%S') Port $PORT: CLOSED" >> "$LOGFILE"
+        echo "$(date '+%Y-%m-%d %H:%M:%S') Port $PORT: CLOSED" | tee -a "$LOGFILE"
     fi
 done
 
-printf '\n--- Scan complete ---\n' >> "$LOGFILE"
+printf '\n--- Scan complete ---\n' | tee -a "$LOGFILE"
 
 # Optional: Send Telegram alert
 if [ "$SEND_ALERT" -eq 1 ]; then
